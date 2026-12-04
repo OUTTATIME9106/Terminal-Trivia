@@ -4,8 +4,9 @@
 Workflow
 ```mermaid
 flowchart LR
-  User --> Take Quiz or Write Questions
-  Take Quiz or Write Questions --> Randomly Generated Question x5
-  Take Quiz or Write Questions --> Question text file
-  Randomly Generated Question x5 --> Take Quiz or Write Questions
+  User --> Take_Quiz_or_Write_Questions
+  Take_Quiz_or_Write_Questions --> Randomly_Generated_Question_x5
+  Take_Quiz_or_Write_Questions --> Question_text_file
+  Randomly_Generated_Question_x5 --> Take_Quiz_or_Write_Questions
+  Question_text_file --> Take_Quiz_or_Write_Questions
 ```
