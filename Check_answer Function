@@ -1,6 +1,0 @@
-#Carson, checks if the answer is correct or incorrect and returns True or False.
-def check_answer(user_answer, question):
-   if user_answer == question['answer']:
-       return True
-   else:
-       return False

@@ -28,7 +28,22 @@ def question_write(path):
         print("An OS-related error occurred while working with files.")
         print("Error type:", type(e).__name__)
         print("Error message:", e)
-        
+
+#Carson, checks if the answer is correct or incorrect and returns True or False.
+def check_answer(user_answer, question):
+   if user_answer == question['answer']:
+       return True
+   else:
+       return False
+
+#Carson, gets answer from user and makes sure it is one of the prompted answers and returns the users answer.
+def question_answer():
+   answer = input("Enter your answer(A,B,C,D): ").upper()
+   while answer not in ['A', 'B', 'C', 'D']:
+       print("Invalid answer. Please enter A, B, C, or D.")
+       answer = input("Enter your answer(A,B,C,D): ").upper()
+   return answer
+
 #Displays the question and the answer choices, it then returns the question dictionary.
 def question_display(path):
     qdict = random_question(path)  #make random_question return a dict preferabbly  ex.  {"Question", "question":"A", "answer": "B", "answer": "C", "answer": "D", "answer"}
