@@ -8,6 +8,27 @@ This program also allows the user to write more questions to the csv file.
 import csv
 import random
 
+def question_write(path):
+    question = input("Enter Question: ")
+    A = input("Enter answer A: ")
+    B = input("Enter answer B: ")
+    C = input("Enter answer C: ")
+    D = input("Enter answer D: ")
+    answer = input("Enter correct answer (A, B, C, or D)")
+    while answer not in ("A", "B", "C", "D"):
+        answer = input("Invalid input, correct answer must be entered as A, B, C, or D: ")
+    try:
+        with open(path, "a", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            #question, answer_a, answer_b, answer_c, answer_d
+            writer.writerow([question, A, B, C, D, answer])
+        print("Question successfully written to file.")
+    except OSError as e:
+        print("Something went worng")
+        print("An OS-related error occurred while working with files.")
+        print("Error type:", type(e).__name__)
+        print("Error message:", e)
+        
 #Displays the question and the answer choices, it then returns the question dictionary.
 def question_display(path):
     qdict = random_question(path)  #make random_question return a dict preferabbly  ex.  {"Question", "question":"A", "answer": "B", "answer": "C", "answer": "D", "answer"}
