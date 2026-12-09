@@ -1,0 +1,7 @@
+#Carson, gets answer from user and makes sure it is one of the prompted answers and returns the users answer.
+def question_answer():
+   answer = input("Enter your answer(A,B,C,D): ").upper()
+   while answer not in ['A', 'B', 'C', 'D']:
+       print("Invalid answer. Please enter A, B, C, or D.")
+       answer = input("Enter your answer(A,B,C,D): ").upper()
+   return answer
