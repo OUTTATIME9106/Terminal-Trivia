@@ -1,1 +1,1 @@
-Test:               Expected Output:                Output:             Pass/Fail:        
+| Test | Expected Output | Output | Pass/Fail (y/n) |    
