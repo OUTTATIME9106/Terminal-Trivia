@@ -51,6 +51,51 @@ def question_display(path):
     print(f"{qdict[0]["question"]}\n" f"   A. {qdict[0]["A"]}\n" f"   B.{qdict[0]["B"]}\n" f"   C.{qdict[0]["C"]}\n"f"   D.{qdict[0]["D"]}\n" )
     return qdict
 
+#Isaiah, grabs a random question from the question csv file.
+def random_question(filename="questions(in).csv"):
+    questions = []
+    used_questions = []
+    headers = ["question", "A", "B", "C", "D", "answer"]
+
+    # Read the questions from the CSV file.
+    try:
+        with open(filename, "r", newline="", encoding="utf-8-sig") as file:
+            reader = csv.DictReader(file, strict=True)
+
+            if reader.fieldnames != headers:
+                print("Invalid question file headers.")
+                return []
+
+            for row in reader:
+                # Make sure each question has all six fields.
+                if None in row or any(row[key] is None or not row[key].strip() for key in headers):
+                    continue
+
+                for key in headers:
+                    row[key] = row[key].strip()
+
+                row["answer"] = row["answer"].upper()
+                if row["answer"] not in ["A", "B", "C", "D"]:
+                    continue
+
+                # Do not add the same question more than once.
+                question_text = row["question"].lower()
+                if question_text not in used_questions:
+                    questions.append(row)
+                    used_questions.append(question_text)
+
+    except (OSError, csv.Error):
+        print("Unable to read the question file.")
+        return []
+
+    # There must be at least five valid questions to play.
+    if len(questions) < 5:
+        print("There are not enough valid questions to play.")
+        return []
+
+    selected_questions = random.sample(questions, 1)
+    return selected_questions
+
 def main():
     path = "questions(in).csv"
     print("Welcome to Terminal Trivia!")
