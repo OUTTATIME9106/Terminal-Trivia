@@ -133,7 +133,7 @@ def main():
     option = input("Enter 1 to play, 2 to write a question, and 3 to quit: ")
     while option not in ("1","2","3"):
         option = input("Invalid Input, Enter 1 to play, 2 to write a question, and 3 to quit:  ")
-    while option != 3:
+    while option != "3":
         if option == "2":
             question_write(path)
 
