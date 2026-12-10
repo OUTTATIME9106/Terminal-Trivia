@@ -33,7 +33,7 @@ Usage Instructions:
   Download the compressed folder containing Terminal-Trivia.py and questions(in).csv. Extract the archive to any folder. Then open up the command prompt on Windows and enter the command above. Next follow the instructions on screen and play the game.
 
 Known Limitations:
-  Each answer must have 4 answer entries.
+  Each answer must have 4 answer entries. Also, questions are not monitored to see if there are any characters in them.
 
   
 
