@@ -133,30 +133,34 @@ def main():
     option = input("Enter 1 to play, 2 to write a question, and 3 to quit: ")
     while option not in ("1","2","3"):
         option = input("Invalid Input, Enter 1 to play, 2 to write a question, and 3 to quit:  ")
-    if option == "2":
-        question_write(path)
+    while option != 3:
+        if option == "2":
+            question_write(path)
 
-    elif option == "1":
-        score = 0
+        elif option == "1":
+            score = 0
 
         #Isaiah, tracks questions already asked during the round.
-        asked_questions = []
+            asked_questions = []
 
-        for i in range(5):
-            question = question_display(path, asked_questions)
+            for i in range(5):
+                question = question_display(path, asked_questions)
 
-            #Isaiah, stops the game if a question could not be loaded.
-            if question is None:
-                return
+                #Isaiah, stops the game if a question could not be loaded.
+                if question is None:
+                    return
 
-            if check_answer(question_answer(), question) == True:
-                score += 1
-                print("Correct!")
-            else:
-                print("Incorrect!")
+                if check_answer(question_answer(), question) == True:
+                    score += 1
+                    print("Correct!")
+                else:
+                    print("Incorrect!")
 
-        print(f"Quiz finished. Your score is {score}/5.")
-    elif option == "3":
+            print(f"Quiz finished. Your score is {score}/5.")
+        option = input("Enter 1 to play, 2 to write a question, and 3 to quit: ")
+        while option not in ("1","2","3"):
+                option = input("Invalid Input, Enter 1 to play, 2 to write a question, and 3 to quit:  ")
+    if option == "3":
         print("Goodbye!")
 
 main()
