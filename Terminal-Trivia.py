@@ -45,11 +45,85 @@ def question_answer():
    return answer
 
 #Displays the question and the answer choices, it then returns the question dictionary.
-def question_display(path):
-    qdict = random_question(path)  #make random_question return a dict preferabbly  ex.  {"Question", "question":"A", "answer": "B", "answer": "C", "answer": "D", "answer"}
-    
-    print(f"{qdict[0]["question"]}\n" f"   A. {qdict[0]["A"]}\n" f"   B.{qdict[0]["B"]}\n" f"   C.{qdict[0]["C"]}\n"f"   D.{qdict[0]["D"]}\n" )
+def question_display(path, asked_questions):
+    #Isaiah, passes the list of previously asked questions.
+    qdict = random_question(path, asked_questions)
+
+    #Isaiah, prevents errors if a question could not be loaded.
+    if qdict is None:
+        return None
+
+    #Isaiah, accesses the dictionary directly instead of using a list index.
+    print(f"{qdict['question']}\n"
+          f"   A. {qdict['A']}\n"
+          f"   B. {qdict['B']}\n"
+          f"   C. {qdict['C']}\n"
+          f"   D. {qdict['D']}\n")
+
     return qdict
+
+#Isaiah, grabs a random question from the question csv file.
+def random_question(filename, asked_questions):
+    questions = []
+    used_questions = []
+    headers = ["question", "A", "B", "C", "D", "answer"]
+
+    # Read the questions from the CSV file.
+    try:
+        with open(filename, "r", newline="", encoding="utf-8-sig") as file:
+            reader = csv.DictReader(file, strict=True)
+
+            if reader.fieldnames != headers:
+                print("Invalid question file headers.")
+                return None
+
+            for row in reader:
+                # Make sure each question has all six fields.
+                if None in row or any(row[key] is None or not row[key].strip() for key in headers):
+                    continue
+
+                for key in headers:
+                    row[key] = row[key].strip()
+
+                row["answer"] = row["answer"].upper()
+                if row["answer"] not in ["A", "B", "C", "D"]:
+                    continue
+
+                # Do not add the same question more than once.
+                question_text = row["question"].lower()
+                if question_text not in used_questions:
+                    questions.append(row)
+                    used_questions.append(question_text)
+
+    #Isaiah, added handling for encoding errors.
+    except (OSError, UnicodeError, csv.Error) as e:
+        print("Unable to read the question file.")
+        print(e)
+        return None
+
+    # There must be at least five valid questions to play.
+    if len(questions) < 5:
+        print("There are not enough valid questions to play.")
+        return None
+
+    #Isaiah, removes questions already asked during the game.
+    available_questions = []
+
+    for question in questions:
+        if question["question"].lower() not in asked_questions:
+            available_questions.append(question)
+
+    #Isaiah, prevents selecting a question from an empty list.
+    if len(available_questions) == 0:
+        return None
+
+    #Isaiah, returns a dictionary instead of a list.
+    selected_question = random.choice(available_questions)
+
+    #Isaiah, keeps track of questions already asked.
+    asked_questions.append(selected_question["question"].lower())
+
+    return selected_question
 
 def main():
     path = "questions(in).csv"
@@ -64,9 +138,17 @@ def main():
 
     elif option == "1":
         score = 0
-        
+
+        #Isaiah, tracks questions already asked during the round.
+        asked_questions = []
+
         for i in range(5):
-            question = question_display(path)
+            question = question_display(path, asked_questions)
+
+            #Isaiah, stops the game if a question could not be loaded.
+            if question is None:
+                return
+
             if check_answer(question_answer(), question) == True:
                 score += 1
                 print("Correct!")
